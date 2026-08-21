@@ -589,7 +589,7 @@ TabConfig:CreateDropdown({
 TabConfig:CreateSection("GERENCIAR KEYBINDS")
 
 TabConfig:CreateToggle({
-   Name = "Ativar Tecla R (Auto Bat)",
+   Name = "Keybird (Auto Bat)",
    CurrentValue = true,
    Flag = "KeybindR_Toggle",
    Callback = function(Value)
@@ -598,7 +598,7 @@ TabConfig:CreateToggle({
 })
 
 TabConfig:CreateToggle({
-   Name = "Ativar Tecla F (Speed)",
+   Name = "Keybird (Speed)",
    CurrentValue = true,
    Flag = "KeybindF_Toggle",
    Callback = function(Value)
@@ -607,7 +607,7 @@ TabConfig:CreateToggle({
 })
 
 TabConfig:CreateToggle({
-   Name = "Ativar Tecla Q (Plataforma)",
+   Name = "Keybird (Plataforma)",
    CurrentValue = true,
    Flag = "KeybindQ_Toggle",
    Callback = function(Value)
