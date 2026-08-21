@@ -160,7 +160,7 @@ local function startAutoAttack()
 end
 
 TabCombat:CreateToggle({
-   Name = "Auto Attack Player (Tecla R)",
+   Name = "Auto Bat Player",
    CurrentValue = false,
    Flag = "AutoAttackFlag",
    Callback = function(Value)
@@ -175,7 +175,7 @@ TabCombat:CreateToggle({
 })
 
 TabCombat:CreateKeybind({
-   Name = "Ativar/Desativar no R",
+   Name = "Keybird",
    CurrentKeybind = "R",
    Flag = "AttackKeybind",
    Callback = function()
@@ -186,7 +186,7 @@ TabCombat:CreateKeybind({
 })
 
 TabCombat:CreateSlider({
-   Name = "Velocidade do Tween (Auto Attack)",
+   Name = "Speed tween autobat",
    Range = {10, 100},
    Increment = 1,
    Suffix = " Speed",
@@ -198,7 +198,7 @@ TabCombat:CreateSlider({
 })
 
 TabCombat:CreateSlider({
-   Name = "Distância à Frente em Movimento (Studs)",
+   Name = "tween studs",
    Range = {1, 10},
    Increment = 1,
    Suffix = " Studs",
@@ -232,7 +232,7 @@ getgenv().ConexaoVelocidade = RunService.RenderStepped:Connect(function()
 end)
 
 TabMove:CreateToggle({
-    Name = "Ativar Velocidade Custom",
+    Name = "Speed custom",
     CurrentValue = false,
     Flag = "SpeedFlag",
     Callback = function(Value)
@@ -244,7 +244,7 @@ TabMove:CreateToggle({
 })
 
 TabMove:CreateKeybind({
-   Name = "Ativar/Desativar Velocidade no F",
+   Name = "Keybird",
    CurrentKeybind = "F",
    Flag = "SpeedKeybind",
    Callback = function()
@@ -255,7 +255,7 @@ TabMove:CreateKeybind({
 })
 
 TabMove:CreateSlider({
-   Name = "Velocidade (WalkSpeed)",
+   Name = "(Wallkspeed)",
    Range = {16, 60},
    Increment = 1,
    Suffix = " Speed",
@@ -347,7 +347,7 @@ TabMove:CreateToggle({
 })
 
 TabMove:CreateKeybind({
-   Name = "Ativar/Desativar no Q",
+   Name = "Keybird",
    CurrentKeybind = "Q",
    Flag = "DescidaKeybind",
    Callback = function()
