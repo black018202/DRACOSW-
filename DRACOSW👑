@@ -52,6 +52,11 @@ local VirtualInputManager = game:GetService("VirtualInputManager")
 local RunService = game:GetService("RunService")
 local Camera = workspace.CurrentCamera
 
+-- Variáveis globais para controlar os Keybinds
+_G.KeybindR_Enabled = true
+_G.KeybindF_Enabled = true
+_G.KeybindQ_Enabled = true
+
 local Window = Rayfield:CreateWindow({
    Name = "Menu",
    LoadingTitle = "LOADING",
@@ -174,6 +179,7 @@ TabCombat:CreateKeybind({
    CurrentKeybind = "R",
    Flag = "AttackKeybind",
    Callback = function()
+      if not _G.KeybindR_Enabled then return end
       local Toggle = Rayfield.Flags["AutoAttackFlag"]
       Toggle:Set(not Toggle.CurrentValue)
    end,
@@ -204,7 +210,7 @@ TabCombat:CreateSlider({
 })
 
 -----------------------------------------------------------
--- PARTE 2: VELOCIDADE SEM DESLIZAR
+-- PARTE 2: VELOCIDADE SEM DESLIZAR (SISTEMA CORRIGIDO)
 -----------------------------------------------------------
 local speedValue = 16
 local isSpeedEnabled = false
@@ -231,8 +237,8 @@ TabMove:CreateToggle({
     Flag = "SpeedFlag",
     Callback = function(Value)
         isSpeedEnabled = Value
-        if not Value and LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid") then
-            LocalPlayer.Character:FindFirstChildOfClass("Humanoid").WalkSpeed = 16
+        if not Value and LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            LocalPlayer.Character.HumanoidRootPart.AssemblyLinearVelocity = Vector3.new(0, LocalPlayer.Character.HumanoidRootPart.AssemblyLinearVelocity.Y, 0)
         end
     end
 })
@@ -242,6 +248,7 @@ TabMove:CreateKeybind({
    CurrentKeybind = "F",
    Flag = "SpeedKeybind",
    Callback = function()
+      if not _G.KeybindF_Enabled then return end
       local Toggle = Rayfield.Flags["SpeedFlag"]
       Toggle:Set(not Toggle.CurrentValue)
    end,
@@ -256,9 +263,6 @@ TabMove:CreateSlider({
    Flag = "PlayerWalkSpeed",
    Callback = function(Value)
       speedValue = Value
-      if LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid") then
-          LocalPlayer.Character:FindFirstChildOfClass("Humanoid").WalkSpeed = Value
-      end
    end,
 })
 
@@ -347,6 +351,7 @@ TabMove:CreateKeybind({
    CurrentKeybind = "Q",
    Flag = "DescidaKeybind",
    Callback = function()
+      if not _G.KeybindQ_Enabled then return end
       local Toggle = Rayfield.Flags["DescidaFlag"]
       Toggle:Set(not Toggle.CurrentValue)
    end,
@@ -546,8 +551,8 @@ TabConfig:CreateSection("OUTRAS OPÇÕES")
 
 TabConfig:CreateDropdown({
    Name = "Gerenciar HUD",
-   Options = {"⬇️", "Salvar HUD", "Deletar HUD"},
-   CurrentOption = {"⬇️"},
+   Options = {"Salvar HUD", "Deletar HUD"},
+   CurrentOption = {"Salvar HUD"},
    MultipleOptions = false,
    Flag = "GerenciadorHUDDropdown",
    Callback = function(Option)
@@ -578,5 +583,34 @@ TabConfig:CreateDropdown({
               })
           end
       end
+   end,
+})
+
+TabConfig:CreateSection("GERENCIAR KEYBINDS")
+
+TabConfig:CreateToggle({
+   Name = "Ativar Tecla R (Auto Bat)",
+   CurrentValue = true,
+   Flag = "KeybindR_Toggle",
+   Callback = function(Value)
+      _G.KeybindR_Enabled = Value
+   end,
+})
+
+TabConfig:CreateToggle({
+   Name = "Ativar Tecla F (Speed)",
+   CurrentValue = true,
+   Flag = "KeybindF_Toggle",
+   Callback = function(Value)
+      _G.KeybindF_Enabled = Value
+   end,
+})
+
+TabConfig:CreateToggle({
+   Name = "Ativar Tecla Q (Plataforma)",
+   CurrentValue = true,
+   Flag = "KeybindQ_Toggle",
+   Callback = function(Value)
+      _G.KeybindQ_Enabled = Value
    end,
 })
