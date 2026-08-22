@@ -1,4 +1,3 @@
-
 -- FIX PARA DUPLICIDADE: Limpa a interface e desativa os loops em segundo plano do script antigo
 if getgenv().DesativarScriptAntigo then
     getgenv().DesativarScriptAntigo()
@@ -22,6 +21,8 @@ local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
 local TweenService = game:GetService("TweenService")
 local VirtualInputManager = game:GetService("VirtualInputManager")
 local RunService = game:GetService("RunService")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
 local Camera = workspace.CurrentCamera
 local CoreGui = game:GetService("CoreGui")
 
@@ -424,6 +425,7 @@ TabCombat:CreateKeybind({
       Toggle:Set(not Toggle.CurrentValue)
    end,
 })
+
 -----------------------------------------------------------
 -- PARTE 3: VELOCIDADE SEM DESLIZAR (ABA MOVIMENTAÇÃO)
 -----------------------------------------------------------
@@ -561,29 +563,29 @@ CreateESP = function(player)
             local BottomWorld = (hrp.CFrame * CFrame.new(0, -3.5, 0)).Position
 
             local TopScreen, TopOnScreen = Camera:WorldToViewportPoint(TopWorld)
-local BottomScreen, BottomOnScreen = Camera:WorldToViewportPoint(BottomWorld)
+            local BottomScreen, BottomOnScreen = Camera:WorldToViewportPoint(BottomWorld)
 
-if TopOnScreen and BottomOnScreen then
-    local Height = math.abs(TopScreen.Y - BottomScreen.Y)
-    local Width = Height / 2
+            if TopOnScreen and BottomOnScreen then
+                local Height = math.abs(TopScreen.Y - BottomScreen.Y)
+                local Width = Height / 2
 
-    Box.Size = Vector2.new(Width, Height)
-    Box.Position = Vector2.new(TopScreen.X - (Width / 2), TopScreen.Y)
-    Box.Visible = true
+                Box.Size = Vector2.new(Width, Height)
+                Box.Position = Vector2.new(TopScreen.X - (Width / 2), TopScreen.Y)
+                Box.Visible = true
 
-    if isAllyNow then
-        Name.Text = "Aliado\n" .. player.Name
-        Name.Position = Vector2.new(TopScreen.X, TopScreen.Y - 30)
-    else
-        Name.Text = player.Name
-        Name.Position = Vector2.new(TopScreen.X, TopScreen.Y - 15)
-    end
-    
-    Name.Visible = true
-else
-    Box.Visible = false
-    Name.Visible = false
-end
+                if isAllyNow then
+                    Name.Text = "Aliado\n" .. player.Name
+                    Name.Position = Vector2.new(TopScreen.X, TopScreen.Y - 30)
+                else
+                    Name.Text = player.Name
+           Name.Position = Vector2.new(TopScreen.X, TopScreen.Y - 15)
+                end
+                
+                Name.Visible = true
+            else
+                Box.Visible = false
+                Name.Visible = false
+            end
         else
             Box.Visible = false
             Name.Visible = false
