@@ -186,6 +186,7 @@ local function openAutoBatInterface()
     CloseBtn.MouseButton1Click:Connect(function() ScreenGui:Destroy() end)
 end
 
+
 TabCombat:CreateToggle({
    Name = "Auto Bat Player",
    CurrentValue = false,
@@ -578,7 +579,7 @@ CreateESP = function(player)
                     Name.Position = Vector2.new(TopScreen.X, TopScreen.Y - 30)
                 else
                     Name.Text = player.Name
-           Name.Position = Vector2.new(TopScreen.X, TopScreen.Y - 15)
+                    Name.Position = Vector2.new(TopScreen.X, TopScreen.Y - 15)
                 end
                 
                 Name.Visible = true
@@ -673,42 +674,40 @@ TabConfig:CreateButton({
    end,
 })
 
-TabConfig:CreateSection("OUTRAS OPÇÕES")
+TabConfig:CreateSection("GERENCIAR HUD")
 
-TabConfig:CreateDropdown({
-   Name = "Gerenciar HUD",
-   Options = {"Salvar HUD", "Deletar HUD"},
-   CurrentOption = {"Salvar HUD"},
-   MultipleOptions = false,
-   Flag = "GerenciadorHUDDropdown",
-   Callback = function(Option)
-      local selecionado = type(Option) == "table" and Option[1] or Option
-      
-      if selecionado == "Salvar HUD" then
-          Rayfield:Notify({
-              Title = "Configurações",
-              Content = "Configurações do HUD salvas com sucesso!",
-              Duration = 3,
-              Image = 4483362458,
-          })
-      elseif selecionado == "Deletar HUD" then
-          if readfile and isfile and isfile("RayfieldConfig/MinhaConfig.rfld") then
-              delfile("RayfieldConfig/MinhaConfig.rfld")
-              Rayfield:Notify({
-                  Title = "Configurações",
-                  Content = "Arquivo de configuração deletado!",
-                  Duration = 3,
-                  Image = 4483362458,
-              })
-          else
-              Rayfield:Notify({
-                  Title = "Aviso",
-                  Content = "Nenhum arquivo de configuração encontrado para deletar.",
-                  Duration = 3,
-                  Image = 4483362458,
-              })
-          end
-      end
+TabConfig:CreateButton({
+   Name = "Salvar HUD",
+   Callback = function()
+       Rayfield:SaveConfiguration()
+       Rayfield:Notify({
+           Title = "Configurações",
+           Content = "Configurações do HUD salvas com sucesso!",
+           Duration = 3,
+           Image = 4483362458,
+       })
+   end,
+})
+
+TabConfig:CreateButton({
+   Name = "Deletar HUD",
+   Callback = function()
+       if readfile and isfile and isfile("RayfieldConfig/MinhaConfig.rfld") then
+           delfile("RayfieldConfig/MinhaConfig.rfld")
+           Rayfield:Notify({
+               Title = "Configurações",
+               Content = "Arquivo de configuração deletado!",
+               Duration = 3,
+               Image = 4483362458,
+           })
+       else
+           Rayfield:Notify({
+               Title = "Aviso",
+               Content = "Nenhum arquivo de configuração encontrado para deletar.",
+               Duration = 3,
+               Image = 4483362458,
+           })
+       end
    end,
 })
 
@@ -741,4 +740,3 @@ TabConfig:CreateToggle({
    end,
 })
 TabConfig:CreateSection("Create by dracosw YT Dracoswor")
-
