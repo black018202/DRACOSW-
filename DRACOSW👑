@@ -659,7 +659,6 @@ TabESP:CreateColorPicker({
 -----------------------------------------------------------
 -- ABA CONFIG ⚙️ (ABA 4 - ÚLTIMA ABA DAS CONFIGURAÇÕES)
 -----------------------------------------------------------
-TabConfig:CreateSection("LOAD HUD")
 
 TabConfig:CreateButton({
    Name = "LOAD CONFIG",
