@@ -245,7 +245,7 @@ TabCombat:CreateSlider({
 -----------------------------------------------------------
 -- PARTE 2: PLATAFORMA + DESCIDA (AGORA NA ABA COMBAT)
 -----------------------------------------------------------
-TabCombat:CreateSection("")
+TabCombat:CreateSection("YT:Dracoswor")
 local ativadoDescida = false
 local plataformaGigante = nil
 local connectionNoClip = nil
