@@ -247,7 +247,7 @@ TabCombat:CreateKeybind({
 })
 
 TabCombat:CreateSlider({
-   Name = "Speed tween autobat",
+   Name = "Speed Tween Autobat",
    Range = {10, 100},
    Increment = 1,
    Suffix = " Speed",
@@ -259,7 +259,7 @@ TabCombat:CreateSlider({
 })
 
 TabCombat:CreateSlider({
-   Name = "tween studs",
+   Name = "Tween Studs",
    Range = {1, 10},
    Increment = 1,
    Suffix = " Studs",
@@ -273,6 +273,7 @@ TabCombat:CreateSlider({
 -----------------------------------------------------------
 -- PARTE 2: PLATAFORMA + DESCIDA (AGORA NA ABA COMBAT)
 -----------------------------------------------------------
+TabCombat:CreateSection("")
 local ativadoDescida = false
 local plataformaGigante = nil
 local connectionNoClip = nil
@@ -451,7 +452,6 @@ TabCombat:CreateKeybind({
       Toggle:Set(not Toggle.CurrentValue)
    end,
 })
-
 -----------------------------------------------------------
 -- PARTE 3: VELOCIDADE SEM DESLIZAR (ABA MOVIMENTAÇÃO)
 -----------------------------------------------------------
